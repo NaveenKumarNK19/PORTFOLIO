@@ -194,7 +194,7 @@ FLAGSHIP_PROJECTS = [
         "id": "set_morphoqnet",
         "title": "MorphoQNet: Multi-Cancer XAI & Quantum Deep Learning",
         "subtitle": "Hybrid Quantum-Classical CNNs with Adaptive Gating on Patient-Disjoint BreaKHis",
-        "semester": "SET Project • Research Manuscript",
+        "semester": "• Research Manuscript",
         "status_badge": "Journal Submitted / Under Review",
         "status_color": "purple",
         "metrics": [
