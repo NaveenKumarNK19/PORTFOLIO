@@ -1,0 +1,389 @@
+[
+  {
+    "scenario": {
+      "id": 1,
+      "title": "Normal Steady-State Cutting (imi_vm20i Test)",
+      "machine": "imi_vm20i",
+      "idx": 413,
+      "vmx": false,
+      "da": false,
+      "dv": false,
+      "dm": false
+    },
+    "payload": {
+      "scenario_id": 1,
+      "machine_id": "imi_vm20i",
+      "run_id": "dataset12",
+      "active_sensors": [
+        "Audio [s0,s2,s1]",
+        "Vibration [X,Z]",
+        "MTConnect (55-d)"
+      ],
+      "true_label": "0 (Normal (Healthy))",
+      "m7_closed_set_prediction": "0 (Normal (Healthy))",
+      "unified_prediction": "0 (Normal (Healthy))",
+      "calibrated_probabilities": {
+        "Normal": 0.8747,
+        "Anomaly": 0.0625,
+        "Defect": 0.0628
+      },
+      "epistemic_uncertainty_u": 0.1841,
+      "dempster_shafer_conflict_C": 0.0043,
+      "model8_ood_score": 0.4535,
+      "ood_defect_suspected": false,
+      "sensor_reliabilities": {
+        "audio": 0.983,
+        "vibration": 0.997,
+        "mtconnect": 0.96,
+        "cross_attn": 1.0
+      },
+      "decision": "DIAGNOSE"
+    },
+    "llm_report": {
+      "text": "### Operational Verdict\n- **Decision**: DIAGNOSE\n- **Machine**: imi_vm20i\n- **Predicted State**: Normal (Healthy)\n- **Calibrated Confidence**: 87.47%\n\n### Technical Evidence & Sensor Health\n- **Epistemic Uncertainty**: 18.41% indicates moderate epistemic uncertainty, suggesting that the model is not entirely certain about the state of the machine but is confident enough to classify it as Normal (Healthy).\n- **Dempster-Shafer Conflict**: 0.43% indicates low Dempster-Shafer conflict, meaning that the model's predictions are not conflicting with each other, which is a positive sign.\n- **Model 8 OOD Score**: 45.35% suggests that the machine is operating within the expected operational space, with a slight indication of being slightly out of distribution.\n- **Sensor Reliability**:\n  - **Audio**: 98.3% - The sensor is highly reliable.\n  - **Vibration**: 99.7% - The sensor is highly reliable.\n  - **MTConnect**: 96% - The sensor is moderately reliable.\n  - **Cross-Attention**: 100% - The sensor is highly reliable.\n\n### Recommended Shop-Floor Action\nGiven the high calibrated confidence (87.47%) and the absence of any sensor failures or faults, the recommended action for the shift in-charge is to continue monitoring the machine. No immediate intervention is required as the machine is operating within expected parameters. However, it is important to conduct a routine inspection to ensure that all sensors are functioning correctly and to check for any potential issues that might arise during the shift.",
+      "llm_time_sec": 5.015,
+      "tokens": 357,
+      "tok_per_sec": 120.2
+    },
+    "resources": {
+      "scenario_id": 1,
+      "scenario": "Normal Steady-State Cutting (imi_vm20i Test)",
+      "machine": "imi_vm20i",
+      "decision": "DIAGNOSE",
+      "unified_class": 0,
+      "true_class": 0,
+      "ml_latency_ms": 27.2,
+      "llm_time_sec": 5.015,
+      "llm_tok_per_sec": 120.2,
+      "total_time_sec": 5.042,
+      "peak_cpu_pct": 17.7,
+      "peak_ram_gb": 20.91,
+      "peak_ram_pct": 65.8,
+      "peak_gpu_util_pct": 96.0,
+      "peak_vram_mb": 2309.0,
+      "peak_vram_pct": 14.1
+    }
+  },
+  {
+    "scenario": {
+      "id": 2,
+      "title": "Chatter / Anomaly Detection (imi_vm20i Test)",
+      "machine": "imi_vm20i",
+      "idx": 2512,
+      "vmx": false,
+      "da": false,
+      "dv": false,
+      "dm": false
+    },
+    "payload": {
+      "scenario_id": 2,
+      "machine_id": "imi_vm20i",
+      "run_id": "dataset25",
+      "active_sensors": [
+        "Audio [s0,s2,s1]",
+        "Vibration [X,Z]",
+        "MTConnect (55-d)"
+      ],
+      "true_label": "1 (Chatter / Anomaly)",
+      "m7_closed_set_prediction": "1 (Chatter / Anomaly)",
+      "unified_prediction": "1 (Chatter / Anomaly)",
+      "calibrated_probabilities": {
+        "Normal": 0.1901,
+        "Anomaly": 0.7182,
+        "Defect": 0.0917
+      },
+      "epistemic_uncertainty_u": 0.266,
+      "dempster_shafer_conflict_C": 0.1746,
+      "model8_ood_score": 0.3711,
+      "ood_defect_suspected": false,
+      "sensor_reliabilities": {
+        "audio": 1.0,
+        "vibration": 0.871,
+        "mtconnect": 0.998,
+        "cross_attn": 1.0
+      },
+      "decision": "REOBSERVE"
+    },
+    "llm_report": {
+      "text": "### Operational Verdict\n- **Decision**: REOBSERVE\n- **Machine**: imi_vm20i\n- **Predicted State**: Anomaly (Chatter)\n- **Calibrated Confidence**: 71.82%\n\n### Technical Evidence & Sensor Health\n- **Epistemic Uncertainty (u)**: 0.266, indicating moderate epistemic uncertainty in the model's predictions.\n- **Dempster-Shafer Conflict (C)**: 0.1746, suggesting a slight conflict among the evidence, which could be due to the low reliability of the vibration sensor (0.871).\n- **Model 8 Out-of-Distribution (OOD) Score**: 0.3711, indicating that the system is somewhat uncertain about the anomaly, possibly due to the low reliability of the vibration sensor.\n- **Sensor Reliability**:\n  - **Audio**: 1.0 (fully reliable)\n  - **Vibration**: 0.871 (moderately reliable)\n  - **MTConnect**: 0.998 (highly reliable)\n  - **Cross-Attention**: 1.0 (fully reliable)\n\n### Recommended Shop-Floor Action\nGiven the REOBSERVE decision, the recommended action for the CNC operator/in-charge is to **pause the machining process and conduct a thorough inspection of the machine, focusing on the vibration sensor and the audio sensors for any potential issues.** Additionally, the operator should review the MTConnect data to ensure that all data is being transmitted correctly and without anomalies.",
+      "llm_time_sec": 2.814,
+      "tokens": 329,
+      "tok_per_sec": 120.6
+    },
+    "resources": {
+      "scenario_id": 2,
+      "scenario": "Chatter / Anomaly Detection (imi_vm20i Test)",
+      "machine": "imi_vm20i",
+      "decision": "REOBSERVE",
+      "unified_class": 1,
+      "true_class": 1,
+      "ml_latency_ms": 13.59,
+      "llm_time_sec": 2.814,
+      "llm_tok_per_sec": 120.6,
+      "total_time_sec": 2.828,
+      "peak_cpu_pct": 20.1,
+      "peak_ram_gb": 20.97,
+      "peak_ram_pct": 66.0,
+      "peak_gpu_util_pct": 96.0,
+      "peak_vram_mb": 2309.0,
+      "peak_vram_pct": 14.1
+    }
+  },
+  {
+    "scenario": {
+      "id": 3,
+      "title": "Unseen Tool Defect / OOD Escalation (imi_vm20i dataset4)",
+      "machine": "imi_vm20i",
+      "idx": 7361,
+      "vmx": false,
+      "da": false,
+      "dv": false,
+      "dm": false
+    },
+    "payload": {
+      "scenario_id": 3,
+      "machine_id": "imi_vm20i",
+      "run_id": "dataset4",
+      "active_sensors": [
+        "Audio [s0,s2,s1]",
+        "Vibration [X,Z]",
+        "MTConnect (55-d)"
+      ],
+      "true_label": "2 (Tool Defect (OOD/Severe))",
+      "m7_closed_set_prediction": "0 (Normal (Healthy))",
+      "unified_prediction": "2 (Tool Defect (OOD/Severe))",
+      "calibrated_probabilities": {
+        "Normal": 0.5661,
+        "Anomaly": 0.2988,
+        "Defect": 0.1351
+      },
+      "epistemic_uncertainty_u": 0.3758,
+      "dempster_shafer_conflict_C": 0.3478,
+      "model8_ood_score": 0.7808,
+      "ood_defect_suspected": true,
+      "sensor_reliabilities": {
+        "audio": 0.929,
+        "vibration": 0.945,
+        "mtconnect": 0.983,
+        "cross_attn": 1.0
+      },
+      "decision": "ESCALATE"
+    },
+    "llm_report": {
+      "text": "### Operational Verdict\n- **Decision**: ESCALATE\n- **Machine**: imi_vm20i\n- **Predicted State**: Tool Defect (OOD/Severe)\n- **Calibrated Confidence**: 0.1351\n\n### Technical Evidence & Sensor Health\n- **Epistemic Uncertainty (u)**: 0.3758\n- **Dempster-Shafer Conflict (C)**: 0.3478\n- **Model 8 OOD Score**: 0.7808\n- **Sensor Reliability**:\n  - Audio: 0.929\n  - Vibration: 0.945\n  - MTConnect: 0.983\n  - Cross-Attention: 1.0\n\n### Recommended Shop-Floor Action\nGiven the severe OOD defect suspicion and the calibrated confidence of the model, the immediate action for the CNC operator/in-charge should be to **stop the machine and isolate the tool**. This is a safe and proactive step to prevent further damage and ensure the safety of the equipment and personnel.",
+      "llm_time_sec": 2.052,
+      "tokens": 237,
+      "tok_per_sec": 120.8
+    },
+    "resources": {
+      "scenario_id": 3,
+      "scenario": "Unseen Tool Defect / OOD Escalation (imi_vm20i dataset4)",
+      "machine": "imi_vm20i",
+      "decision": "ESCALATE",
+      "unified_class": 2,
+      "true_class": 2,
+      "ml_latency_ms": 25.8,
+      "llm_time_sec": 2.052,
+      "llm_tok_per_sec": 120.8,
+      "total_time_sec": 2.078,
+      "peak_cpu_pct": 48.9,
+      "peak_ram_gb": 20.98,
+      "peak_ram_pct": 66.0,
+      "peak_gpu_util_pct": 96.0,
+      "peak_vram_mb": 2309.0,
+      "peak_vram_pct": 14.1
+    }
+  },
+  {
+    "scenario": {
+      "id": 4,
+      "title": "Sensor Failure: Audio Microphone Dropout (Audio Missing)",
+      "machine": "imi_vm20i",
+      "idx": 2512,
+      "vmx": false,
+      "da": true,
+      "dv": false,
+      "dm": false
+    },
+    "payload": {
+      "scenario_id": 4,
+      "machine_id": "imi_vm20i",
+      "run_id": "dataset25",
+      "active_sensors": [
+        "Vibration [X,Z]",
+        "MTConnect (55-d)"
+      ],
+      "true_label": "1 (Chatter / Anomaly)",
+      "m7_closed_set_prediction": "1 (Chatter / Anomaly)",
+      "unified_prediction": "2 (Tool Defect (OOD/Severe))",
+      "calibrated_probabilities": {
+        "Normal": 0.3034,
+        "Anomaly": 0.5787,
+        "Defect": 0.118
+      },
+      "epistemic_uncertainty_u": 0.3385,
+      "dempster_shafer_conflict_C": 0.295,
+      "model8_ood_score": 0.5852,
+      "ood_defect_suspected": true,
+      "sensor_reliabilities": {
+        "audio": 0.0,
+        "vibration": 0.871,
+        "mtconnect": 0.998,
+        "cross_attn": 0.0
+      },
+      "decision": "ESCALATE"
+    },
+    "llm_report": {
+      "text": "### Operational Verdict\n- **Decision**: ESCALATE\n- **Machine**: imi_vm20i\n- **Predicted State**: Defect (OOD/Severe)\n- **Calibrated Confidence**: 11.8%\n\n### Technical Evidence & Sensor Health\n- **Epistemic Uncertainty**: 33.85% indicates moderate uncertainty in the model's predictions.\n- **Dempster-Shafer Conflict (C)**: 29.5% suggests a moderate level of conflict among the evidence, which could be due to the missing audio sensor.\n- **Model 8 OOD Score**: 58.52% indicates a high suspicion of an out-of-distribution (OOD) state, likely due to the missing audio sensor.\n- **Sensor Reliability**:\n  - **Audio**: 0.0% (Missing/Failed)\n  - **Vibration**: 87.1% (Reliable)\n  - **MTConnect**: 99.8% (Reliable)\n  - **Cross-Attention**: 0.0% (Missing/Failed)\n\n### Recommended Shop-Floor Action\nGiven the high suspicion of a tool defect and the missing audio sensor, the immediate action should be to **contact the maintenance team to replace the missing audio microphone**. This will ensure that the CNC machine can continue to operate safely and reliably, as the audio sensor is crucial for detecting anomalies and ensuring proper operation.",
+      "llm_time_sec": 2.551,
+      "tokens": 300,
+      "tok_per_sec": 120.7
+    },
+    "resources": {
+      "scenario_id": 4,
+      "scenario": "Sensor Failure: Audio Microphone Dropout (Audio Missing)",
+      "machine": "imi_vm20i",
+      "decision": "ESCALATE",
+      "unified_class": 2,
+      "true_class": 1,
+      "ml_latency_ms": 14.11,
+      "llm_time_sec": 2.551,
+      "llm_tok_per_sec": 120.7,
+      "total_time_sec": 2.565,
+      "peak_cpu_pct": 23.3,
+      "peak_ram_gb": 21.0,
+      "peak_ram_pct": 66.1,
+      "peak_gpu_util_pct": 95.0,
+      "peak_vram_mb": 2309.0,
+      "peak_vram_pct": 14.1
+    }
+  },
+  {
+    "scenario": {
+      "id": 5,
+      "title": "Sensor Failure: Vibration Accelerometer Dropout (Vib Missing)",
+      "machine": "imi_vm20i",
+      "idx": 2512,
+      "vmx": false,
+      "da": false,
+      "dv": true,
+      "dm": false
+    },
+    "payload": {
+      "scenario_id": 5,
+      "machine_id": "imi_vm20i",
+      "run_id": "dataset25",
+      "active_sensors": [
+        "Audio [s0,s2,s1]",
+        "MTConnect (55-d)"
+      ],
+      "true_label": "1 (Chatter / Anomaly)",
+      "m7_closed_set_prediction": "1 (Chatter / Anomaly)",
+      "unified_prediction": "2 (Tool Defect (OOD/Severe))",
+      "calibrated_probabilities": {
+        "Normal": 0.2641,
+        "Anomaly": 0.6369,
+        "Defect": 0.099
+      },
+      "epistemic_uncertainty_u": 0.3036,
+      "dempster_shafer_conflict_C": 0.3265,
+      "model8_ood_score": 0.49,
+      "ood_defect_suspected": true,
+      "sensor_reliabilities": {
+        "audio": 1.0,
+        "vibration": 0.0,
+        "mtconnect": 0.998,
+        "cross_attn": 0.0
+      },
+      "decision": "ESCALATE"
+    },
+    "llm_report": {
+      "text": "### Operational Verdict\n- **Decision**: ESCALATE\n- **Machine**: imi_vm20i\n- **Predicted State**: Defect (OOD/Severe)\n- **Calibrated Confidence**: 9.9%\n\n### Technical Evidence & Sensor Health\n- **Epistemic Uncertainty**: 30.36%, indicating moderate uncertainty in the model's predictions.\n- **Dempster-Shafer Conflict (C)**: 32.65%, suggesting a moderate level of disagreement among the evidence sources.\n- **Model 8 OOD Score**: 49%, indicating a high suspicion of an out-of-distribution (OOD) defect.\n- **Sensor Reliability**:\n  - **Vibration Accelerometer (Vib)**: Missing (0 reliability), suggesting a potential machine fault.\n  - **Cross Attention (Cross Attn)**: Missing (0 reliability), also indicating a potential machine fault.\n  - **Audio (Audio)**: 100% reliable.\n  - **MTConnect (MTConnect)**: 99.8% reliable.\n\n### Recommended Shop-Floor Action\nGiven the high suspicion of a machine fault, the ESCALATE decision, and the missing reliability of the Vibration Accelerometer and Cross Attention sensors, the immediate action should be to **shut down the machine for inspection**. This will allow for a thorough examination of the machine to identify and address any potential issues, such as a faulty sensor or other mechanical problems. Once the machine is confirmed to be safe, it can be restarted.",
+      "llm_time_sec": 2.722,
+      "tokens": 321,
+      "tok_per_sec": 120.8
+    },
+    "resources": {
+      "scenario_id": 5,
+      "scenario": "Sensor Failure: Vibration Accelerometer Dropout (Vib Missing)",
+      "machine": "imi_vm20i",
+      "decision": "ESCALATE",
+      "unified_class": 2,
+      "true_class": 1,
+      "ml_latency_ms": 21.91,
+      "llm_time_sec": 2.722,
+      "llm_tok_per_sec": 120.8,
+      "total_time_sec": 2.744,
+      "peak_cpu_pct": 17.2,
+      "peak_ram_gb": 21.04,
+      "peak_ram_pct": 66.2,
+      "peak_gpu_util_pct": 96.0,
+      "peak_vram_mb": 2309.0,
+      "peak_vram_pct": 14.1
+    }
+  },
+  {
+    "scenario": {
+      "id": 6,
+      "title": "Cross-Machine Deployment: Hurco VMX30Ui (Vib & s1 Absent)",
+      "machine": "imi_vmx30ui",
+      "idx": 0,
+      "vmx": true,
+      "da": false,
+      "dv": true,
+      "dm": false
+    },
+    "payload": {
+      "scenario_id": 6,
+      "machine_id": "imi_vmx30ui",
+      "run_id": "dataset1",
+      "active_sensors": [
+        "Audio (s0, s2 only; s1 absent)",
+        "MTConnect (26 shared)"
+      ],
+      "true_label": "2 (Tool Defect (OOD/Severe))",
+      "m7_closed_set_prediction": "0 (Normal (Healthy))",
+      "unified_prediction": "0 (Normal (Healthy))",
+      "calibrated_probabilities": {
+        "Normal": 0.4844,
+        "Anomaly": 0.3514,
+        "Defect": 0.1642
+      },
+      "epistemic_uncertainty_u": 0.4788,
+      "dempster_shafer_conflict_C": 0.5123,
+      "model8_ood_score": 0.2456,
+      "ood_defect_suspected": false,
+      "sensor_reliabilities": {
+        "audio": 0.91,
+        "vibration": 0.0,
+        "mtconnect": 0.971,
+        "cross_attn": 0.0
+      },
+      "decision": "ESCALATE"
+    },
+    "llm_report": {
+      "text": "### Operational Verdict\n- **Decision**: ESCALATE\n- **Machine**: Hurco VMX30Ui\n- **Predicted State**: Normal (Healthy)\n- **Calibrated Confidence**: 48.44%\n\n### Technical Evidence & Sensor Health\n- **Epistemic Uncertainty (u)**: 0.4788\n- **Dempster-Shafer Conflict (C)**: 0.5123\n- **Model 8 Out-of-Distribution (OOD) Score**: 0.2456\n- **Sensor Reliability**:\n  - **Audio (s0, s2 only; s1 absent)**: 0.91\n  - **Vibration (s1 absent)**: 0.0\n  - **MTConnect (26 shared)**: 0.971\n  - **Cross-Attention (cross_attn)**: 0.0\n\n### Recommended Shop-Floor Action\nGiven the ESCALATE decision, the CNC operator/in-charge should immediately halt the VMX30Ui machine and conduct a thorough inspection. Since the machine is predicted to be in a healthy state, the operator should check for any mechanical issues or malfunctions that might have been missed during routine maintenance. Additionally, the operator should ensure that all sensors, particularly the missing vibration sensor (s1), are functioning correctly. If the vibration sensor is confirmed to be faulty, it should be replaced to prevent future anomalies.",
+      "llm_time_sec": 2.643,
+      "tokens": 309,
+      "tok_per_sec": 120.9
+    },
+    "resources": {
+      "scenario_id": 6,
+      "scenario": "Cross-Machine Deployment: Hurco VMX30Ui (Vib & s1 Absent)",
+      "machine": "imi_vmx30ui",
+      "decision": "ESCALATE",
+      "unified_class": 0,
+      "true_class": 2,
+      "ml_latency_ms": 16.63,
+      "llm_time_sec": 2.643,
+      "llm_tok_per_sec": 120.9,
+      "total_time_sec": 2.66,
+      "peak_cpu_pct": 13.6,
+      "peak_ram_gb": 21.06,
+      "peak_ram_pct": 66.3,
+      "peak_gpu_util_pct": 96.0,
+      "peak_vram_mb": 2309.0,
+      "peak_vram_pct": 14.1
+    }
+  }
+]
