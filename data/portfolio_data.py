@@ -40,7 +40,7 @@ PROFILE = {
         },
     ],
     "skills": {
-        "Languages": ["Python", "C", "C++", "Java", "SQL"],
+        "Languages": ["Python", "C", "Java", "SQL"],
         "AI / ML & Deep Learning": [
             "PyTorch", "TensorFlow", "scikit-learn", "U-Net / 3D CNNs",
             "ConvNeXt", "Vision Transformers", "Multimodal Fusion", "Evidential Deep Learning (DST)",
@@ -71,7 +71,7 @@ FLAGSHIP_PROJECTS = [
         "id": "sem4_cnc",
         "title": "Reliability-Aware Multimodal Industrial Fault Diagnosis",
         "subtitle": "CNC Metal-Milling Condition Monitoring under Sensor Uncertainty (v5.0)",
-        "semester": "SEM 4 • Capstone Research",
+        "semester": "• Capstone Research",
         "status_badge": "Research & Engineering System",
         "status_color": "cyan",
         "metrics": [
@@ -102,7 +102,7 @@ FLAGSHIP_PROJECTS = [
         "id": "sem3_adaptive",
         "title": "Adaptive Learning Platform",
         "subtitle": "Knowledge-Graph-Driven Cognitive Tutoring & Multi-Language Coding Lab",
-        "semester": "SEM 3 • Full-Stack AI System",
+        "semester": "• Full-Stack AI System",
         "status_badge": "Patent Filed / Pending • Journal Under Review",
         "badges": [
             {"text": "Patent Filed / Pending", "color": "amber"},
@@ -136,7 +136,7 @@ FLAGSHIP_PROJECTS = [
         "id": "sem2_genmlagent",
         "title": "GenMLAgent: Autonomous Multi-Agent AutoML",
         "subtitle": "Self-Healing End-to-End CSV-to-Deployable ML Pipeline",
-        "semester": "SEM 2 • Generative AI",
+        "semester": "• Generative AI",
         "status_badge": "Patent Filed / Pending",
         "status_color": "amber",
         "metrics": [
@@ -165,7 +165,7 @@ FLAGSHIP_PROJECTS = [
         "id": "sem2_dl_brain",
         "title": "3D Brain Cancer Segmentation & Classification",
         "subtitle": "Volumetric MRI Tumor Localization & Explainable Diagnosis",
-        "semester": "SEM 2 • Deep Learning",
+        "semester": "• Deep Learning",
         "status_badge": "Completed Research Pipeline",
         "status_color": "emerald",
         "metrics": [
@@ -315,7 +315,7 @@ def build_rag_corpus() -> list[dict]:
             "id": "skills_summary",
             "title": "Technical Skills & Research Interests",
             "text": (
-                "Languages: Python, C, C++, Java, SQL. "
+                "Languages: Python, C, Java, SQL. "
                 "AI/ML & Deep Learning: PyTorch, TensorFlow, scikit-learn, 3D U-Net, 3D CNNs, ConvNeXt, "
                 "Vision Transformers, Multimodal Cross-Attention, Evidential Deep Learning (DST). "
                 "GenAI & Agents: LangGraph, Multi-Agent Systems, RAG (Chroma, BM25), Gemini, OpenRouter, Local LLMs. "
